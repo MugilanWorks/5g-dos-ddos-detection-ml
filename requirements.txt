@@ -1,0 +1,22 @@
+# Core Numerical & Tabular ML
+numpy>=1.24.0
+pandas>=2.0.0
+scikit-learn>=1.3.0
+xgboost>=2.0.0
+
+# Deep Learning (1D CNN-LSTM)
+tensorflow>=2.14.0
+
+# Packet Capture & Flow Analysis (Ubuntu Testbed)
+scapy>=2.5.0
+pyshark>=0.6
+
+# Live Security Dashboard
+streamlit>=1.32.0
+plotly>=5.18.0
+matplotlib>=3.8.0
+
+# Optional Hardware Alert Terminal (ESP32 Bridge)
+pyserial>=3.5
+paho-mqtt>=1.6.1
+requests>=2.31.0
