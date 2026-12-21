@@ -19,6 +19,8 @@ env/
 *.pkl
 *.joblib
 *.onnx
+/data/5G-NIDD/
+/data/captures/
 
 # OS / IDE clutter
 .DS_Store

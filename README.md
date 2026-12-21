@@ -68,10 +68,20 @@ Rather than cluttering the study with off-scope SDR jamming papers, our design s
 ├── requirements.txt                       # Python dependencies (ML/DL, capture, UI & bridge)
 │
 ├── configs/                               # Module 1: Open5GS & UERANSIM testbed configs
-│   └── README.md
+│   ├── README.md
+│   ├── open5gs-gnb.yaml                   # [Implemented] gNodeB NGAP/GTP-U config (PLMN 999/70)
+│   ├── ue_normal.yaml                     # [Implemented] Normal UE (IMSI 999700000000001)
+│   ├── ue_attacker_1.yaml                 # [Implemented] Attacker UE 1 (IMSI 999700000000002)
+│   └── ue_attacker_2.yaml                 # [Implemented] Attacker UE 2 (IMSI 999700000000003)
 │
 ├── scripts/                               # Module 2: Traffic generation & capture automation
-│   └── README.md
+│   ├── README.md
+│   ├── setup_ubuntu_24_04.sh              # [Implemented] Ubuntu 24.04 environment setup helper
+│   ├── net_utils.py                       # [Implemented] 10.45.0.0/16 safety & namespace helpers
+│   ├── dn_server.py                       # [Implemented] Data Network HTTP/Slowloris test server
+│   ├── attack_gen.py                      # [Implemented] Controlled L3/L4/L7 flood generator
+│   ├── run_session.py                     # [Implemented] Single isolated labeled session runner
+│   └── collect_all_sessions.sh            # [Implemented] 12-session batch dataset collector
 │
 ├── data/                                  # Modules 2 & 3: 5G-NIDD benchmark & custom CSVs
 │   └── README.md
@@ -124,6 +134,19 @@ Rather than cluttering the study with off-scope SDR jamming papers, our design s
    ```bash
    python src/esp32_bridge.py --demo --esp32-serial /dev/ttyUSB0
    ```
+
+---
+
+## Project Status
+
+- **Review 1 (Completed — 30%):**
+  - Synthesized 5 core 2024–2025 research papers and finalized the 3-layer network-plane architecture.
+  - Deployed **Ubuntu 24.04.5 LTS** (VirtualBox) with **MongoDB 8.0**, **Open5GS 5G Core** (`AMF`, `SMF`, `UPF`, `ogstun 10.45.0.1/16`), and **WebUI** (`:9999`).
+  - Compiled **UERANSIM v3.4.0** (`nr-gnb`, `nr-ue`), provisioned 3 SIMs (`999700000000001–003`), and verified multi-UE network namespace isolation (`useNamespace: true`).
+  - Verified live normal 5G baseline QoS: **0% Ping loss** (`13.837 ms` avg RTT), **100 Mbits/sec TCP receiver** throughput, and **4.99 Mbits/sec UDP** (`0.061 ms` jitter, `0/2600` loss).
+  - Verified Python ML/DL environment (`~/5g-ids-venv`) and staged **`5G-NIDD`** benchmark locally (gitignored).
+- **Review 2 (Next — 70%):** Collect 12 isolated labeled sessions (`scripts/collect_all_sessions.sh`), build 1-second dual-plane CSV feature extractor, and train/evaluate session-split `Random Forest`, `XGBoost`, and `1D CNN–LSTM` models.
+- **Review 3 (Final — 100%):** Live `ogstun` detection, safeguarded `iptables`/`tc` mitigation with rollback, and `Streamlit` QoS recovery dashboard (+ optional ESP32 alert terminal).
 
 ---
 
